@@ -1,0 +1,52 @@
+# What asc-sync keeps in data/appstore-connect/ (`npm run asc -- sync`, or scripts/sync.sh).
+#
+# reports: the reports to download, by the name the API lists them under (`npm run asc -- status`;
+# all of them, by category: appstore-available-reports.txt). Case, spacing and punctuation don't matter.
+# Prefer the Standard version of a report: the Detailed one holds the same counts split further,
+# and is larger. Each report is stored in data/appstore-connect/raw/<report-name>/ and
+# data/appstore-connect/tables/<report-name>/. Apple deletes each file 35 days after creating it, so a
+# report added later only gets the files still there; for its history, ask for a new snapshot
+# (`npm run asc -- create --new-snapshot`, Admin key).
+
+reports:
+  # APP_STORE_ENGAGEMENT
+  - App Store Discovery and Engagement Detailed
+  - App Store Discovery and Engagement Standard
+  - App Store Web Preview Engagement Detailed
+  - App Store Web Preview Engagement Standard
+
+  # APP_USAGE
+  - App Crashes
+  - App Opt In
+  - App Sessions Detailed
+  - App Sessions Standard
+  - App Store Installation and Deletion Detailed
+  - App Store Installation and Deletion Standard
+  # - CarPlay App Usage
+  # - Dynamic Buttons Usage
+  - Platform App Installs
+  # - Shortcut App Usage
+  # - Shortcuts Actions Usage
+  # - Smart Buttons Usage
+  # - Visual Intelligence Image Search Usage
+
+  # COMMERCE
+  - App Downloads Detailed
+  - App Downloads Standard
+  # - App Store Pre-Orders Detailed
+  # - App Store Pre-Orders Standard
+  # - App Store Purchases Detailed
+  # - App Store Purchases Standard
+  # - App Store Subscription Event Report Detailed
+  # - App Store Subscription Event Report Standard
+  # - App Store Subscription State Report Detailed
+  # - App Store Subscription State Report Standard
+
+  # FRAMEWORK_USAGE
+  - Home Screen Widget Installs
+  - Home Screen Widget Usage
+  - Home Screen Widgets
+
+  # PERFORMANCE
+  - App Crashes Expanded
+  - App Install Performance

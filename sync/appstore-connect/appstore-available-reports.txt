@@ -1,0 +1,201 @@
+Reports available (194 of 194), as listed by request b9791771-e8c0-479f-9d8a-ee2aaeecf226:
+  AD_ATTRIBUTION_KIT_ANALYTICS
+    Ad Conversions
+    Ad Conversions Detailed
+    Auto Reported D30 Conversions By Revenue Range
+    Auto Reported D30 Conversions By Revenue Range Detailed
+    Auto Reported D30 Free Trial Subscriptions
+    Auto Reported D30 Free Trial Subscriptions Detailed
+    Auto Reported D30 Paying Conversions
+    Auto Reported D30 Paying Conversions Detailed
+    Auto Reported D60 Conversions By Revenue Range
+    Auto Reported D60 Conversions By Revenue Range Detailed
+    Auto Reported D60 Free Trial Subscriptions
+    Auto Reported D60 Free Trial Subscriptions Detailed
+    Auto Reported D60 Paying Conversions
+    Auto Reported D60 Paying Conversions Detailed
+    Auto Reported D7 Conversions By Revenue Range
+    Auto Reported D7 Conversions By Revenue Range Detailed
+    Auto Reported D7 Free Trial Subscriptions
+    Auto Reported D7 Free Trial Subscriptions Detailed
+    Auto Reported D7 Paying Conversions
+    Auto Reported D7 Paying Conversions Detailed
+    Developer Reported D30 Conversions By Revenue Range
+    Developer Reported D30 Conversions By Revenue Range Detailed
+    Developer Reported D30 Free Trial Subscriptions
+    Developer Reported D30 Free Trial Subscriptions Detailed
+    Developer Reported D30 Paying Conversions
+    Developer Reported D30 Paying Conversions Detailed
+    Developer Reported D60 Conversions By Revenue Range
+    Developer Reported D60 Conversions By Revenue Range Detailed
+    Developer Reported D60 Free Trial Subscriptions
+    Developer Reported D60 Free Trial Subscriptions Detailed
+    Developer Reported D60 Paying Conversions
+    Developer Reported D60 Paying Conversions Detailed
+    Developer Reported D7 Conversions By Revenue Range
+    Developer Reported D7 Conversions By Revenue Range Detailed
+    Developer Reported D7 Free Trial Subscriptions
+    Developer Reported D7 Free Trial Subscriptions Detailed
+    Developer Reported D7 Paying Conversions
+    Developer Reported D7 Paying Conversions Detailed
+  APP_STORE_ENGAGEMENT   
+    App Store Discovery and Engagement Detailed
+    App Store Discovery and Engagement Standard
+    App Store Web Preview Engagement Detailed
+    App Store Web Preview Engagement Standard
+    Retention Messaging  
+  APP_USAGE
+    App Clip Usage Detailed
+    App Clip Usage Standard
+    App Crashes
+    App Opt In
+    App Sessions Detailed
+    App Sessions Standard
+    App Store Installation and Deletion Detailed
+    App Store Installation and Deletion Standard
+    CarPlay App Usage
+    Dynamic Buttons Usage
+    Platform App Installs
+    Shortcut App Usage   
+    Shortcuts Actions Usage
+    Smart Buttons Usage  
+    Visual Intelligence Image Search Usage
+  COMMERCE
+    App Downloads Detailed
+    App Downloads Standard
+    App Store Pre-Orders Detailed
+    App Store Pre-Orders Standard
+    App Store Purchases Detailed
+    App Store Purchases Standard
+    App Store Subscription Event Report Detailed
+    App Store Subscription Event Report Standard
+    App Store Subscription State Report Detailed
+    App Store Subscription State Report Standard
+  FRAMEWORK_USAGE
+    AccessorySetupKit Accessory Picker Sessions
+    AccessorySetupKit Usage
+    AirPlay Discovery Sessions
+    Animoji Stickers Sent
+    App Added to Focus   
+    App Disk Space Usage 
+    App Extended Launch Usage
+    App HangTracer Usage 
+    App Runtime Usage
+    App Sessions Context 
+    Application Preferred Language Settings
+    ARKit ARSession Duration
+    ARKit ARSession Failures
+    ARKit Capture Frame Rate Throttling
+    ARKit Collaborative Session Features
+    ARKit Face Tracking  
+    ARKit Video Formats  
+    ARKit World Tracking 
+    ARKit World Tracking Image Detection
+    Audio Input Muting   
+    Audio Input Route and Duration and Call Mode
+    Audio Session Audio Unit Usage
+    Audio Volume Levels and Duration
+    Automatic Speech Recognition Usage
+    Bluetooth LE Advertising
+    Bluetooth LE Connection Results
+    Bluetooth LE Connections Per App
+    Bluetooth LE Disconnection Results
+    Bluetooth LE Scans   
+    Bluetooth LE Sessions
+    Browser Choice Screen Engagement (iOS versions before 18.2)
+    Browser Choice Screen Selection
+    Call Services and Call Performance
+    CarPlay Navigation   
+    CGImageSource_PluginRouting
+    Collaboration Message Usage
+    Core Location Authorization Results
+    Core Location Geofencing
+    CRABS-Based Video Playback Usage
+    Custom Language Model Builds Started
+    Customized Transcription Requests
+    Default Browser Usage Rate
+    DockKit App Usage
+    Dynamic Island Layout Changes
+    Face-Driven Auto Exposure and Auto Focus Usage
+    File-Based Video Playback Usage
+    File-System Events API Usage
+    Flashlight Usage
+    Game Controller Haptics Engine Creation
+    Game Controller Sessions
+    Haptics Engine Usage 
+    Home Screen Widget Installs
+    Home Screen Widget Rotations
+    Home Screen Widget Usage
+    Home Screen Widgets  
+    HTTP Live Streaming Playback Count
+    HTTP Live Streaming Video Playback Usage
+    iBeacon Add Region Usage
+    iBeacon Ranging Usage
+    iBeacon Stop Monitoring for Region Usage
+    Keyboard Dictation Usage
+    Live Activity Use
+    Load CoreML Models Metrics
+    Local Network Privacy
+    LocalAuthentication Usage
+    Location Sessions
+    Lock Screen Widget Configuration
+    Metal Command Queues 
+    Mode Activity Notifications
+    Multiple Game Controllers Usage
+    Nearby Interaction Sessions
+    Notification Summary Engagement
+    Photo Capture Usage  
+    Photogrammetry ObjectCaptureSession API Usage
+    PhotogrammetrySession API Usage
+    PhotoKit Imports
+    Photos Library Access
+    Photos Picker
+    Photos Sharing
+    ProRes Video Usage   
+    Reminders Usage
+    RoomPlan Usage
+    Safari Extensions Enablement
+    Safari Extensions Usage
+    Shared With You Content Engagement
+    SharePlay Usage by Activity Type
+    ShazamKit Usage
+    Spatial Audio Usage  
+    Speech Framework Transcription Request Audio Duration
+    Speech Framework Transcription Requests
+    Text-Input Actions   
+    Translation Request Usage
+    Verify With Wallet Document Request Availability
+    Verify with Wallet Document Requests
+    Video Duration Information
+    Video PiP Duration   
+    Video Streaming Duration
+    VisionKit Data Detectors
+    VisionKit Image Analysis
+    VisionKit Live Text Usage
+    VisionKit Sessions   
+    Web Presentment Outcomes
+    Wi-Fi Known Network Modifications
+  PERFORMANCE
+    AirPlay Errors
+    AirPlay Performance  
+    App Crashes Expanded 
+    App Install Performance
+    App Neural Footprint 
+    App Storage Reads and Writes
+    Audio Overloads
+    Audio Session Api Duration
+    Bluetooth LE Session Duration
+    Bluetooth System Wakes
+    CAMetalLayer Performance
+    Cellular Plan Provisioning
+    Custom Language Model Builds Failed
+    Display Power Information
+    Embedding Generation 
+    HTTP Live Streaming Playback Errors
+    Launch Image Over Memory Limit
+    Media Device Extensions Errors
+    Media Device Extensions Performance
+    Networking Connection Activity
+    Spotlight Query Performance
+    Streaming Downloads Performance
+    Streaming Playback Performance

@@ -1,0 +1,10 @@
+# Inputs (data/) and results (output/) stay local
+data/
+output/
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+*.egg-info/
+node_modules/
+sync/*/dist/
+.venv/

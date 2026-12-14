@@ -1,0 +1,9 @@
+pandas>=2.0
+matplotlib>=3.7
+# Only for analysis/release_updates/release_deck.py (slides.pptx)
+python-pptx>=1.0
+# Shared code of the analyses (paths, outputs, style, data readers): must stay editable
+-e ./lib
+# Notebooks: the kernel VS Code and Jupyter run them in, and a git filter that strips their outputs
+ipykernel>=6.29
+nbstripout>=0.8

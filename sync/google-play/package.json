@@ -1,0 +1,28 @@
+{
+  "name": "play-sync",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Keeps a local copy of the Google Play Console reports (its Cloud Storage bucket) up to date in data/google-play/",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "play-sync": "dist/cli.js"
+  },
+  "scripts": {
+    "play": "tsx src/cli.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "google-auth-library": "^11.4.0",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

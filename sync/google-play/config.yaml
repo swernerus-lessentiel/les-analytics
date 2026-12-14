@@ -1,0 +1,17 @@
+# What play-sync keeps in data/google-play/ (`npm run play -- sync`, or scripts/sync.sh). See
+# sync/google-play/README.md for the service account it reads the bucket with.
+
+# The Play Console's Cloud Storage bucket: Play Console (account level, all apps) > Download reports >
+# Statistics > Copy Cloud Storage URI. Its name only; gs:// and a folder are removed if pasted.
+bucket: pubsite_prod_rev_00645009284814347773
+
+# Folders of the bucket to keep a copy of (`npm run play -- status` lists them). Each holds monthly
+# files <type>_<package>_<YYYYMM>[_<dimension>].csv, e.g. stats/installs/installs_<package>_202611_app_version.csv.
+# Google rewrites the current month's files every day; a sync downloads a file again when it was rewritten.
+reports:
+  - stats/installs
+  # - stats/ratings
+  # - stats/crashes
+
+# Only the files of these apps (package names); empty: every app in the bucket.
+packages: []

@@ -1,0 +1,56 @@
+# What gemius-sync keeps in data/gemius/. See sync/gemius/README.md for how each field is used.
+
+# Market ISO code, as `npm run gemius -- info` lists the markets.
+market: lu
+
+# First day synced when `sync` gets no --from. Periods (weeks, months) that overlap it are included.
+start: 2023-01-01
+
+# Period types synced. Unique counts (unique_browsers, unique_apps, ...) are not additive: weekly and
+# monthly values can't be computed from daily ones, so each type is fetched on its own.
+period_types: [day, week, month]
+
+# `all`: every metric the trendStats endpoint offers to this account (`info` lists them), except those
+# that depend on which nodes are in the request (shares, compositions, duplication, exclusive reach).
+# Or a list of metric ids, e.g. [unique_browsers, unique_apps, views, visits, time]. For weeks and
+# months, `all` also fetches the average daily value (`<metric>#avg_daily`) when the metric has one.
+metrics: all
+
+# `all`: every platform the trendStats endpoint offers to this account, as one deduplicated total
+# (no split per platform). Or a list, e.g. [phones, tablets, pc].
+platforms: all
+
+# Least time between two API requests, in seconds (every command, retries included), counted from the start
+# of one request to the start of the next.
+request_interval_seconds: 5
+
+# Optional trendStats filters, sent as they are, e.g. {geoTypes: [domestic]} or {channelTypes: [app]}.
+# `info` lists the filters available on the market. Changing them makes the next sync fetch everything again.
+filters: {}
+
+# Node types to sync: every node of these types in the trees, worked out again at each sync from the trees
+# of the last published day (new nodes are picked up; nodes removed from the trees are no longer fetched).
+# `npm run gemius -- info` lists the types trendStats accepts; `npm run gemius -- nodes` shows how many each
+# type selects. Here: everything down to the third level (no application_section_4, no service_4).
+node_types:
+    - aggregate
+    - study
+    - group
+    - brand
+    - domain
+    - application
+    - application_section_1
+    #  - application_section_2
+    #  - application_section_3
+    #  - application_section_4
+    - service_1
+    #  - service_2
+    #  - service_3
+    #  - service_4
+
+# Nodes (media channels) to sync in addition to node_types. Find their ids with
+# `npm run gemius -- nodes --search TEXT`. `name` is only a label for this file: the tables use the name
+# Gemius returns. Requests carry at most 1000 nodes (the API's limit): more are sent in several requests.
+nodes: []
+#  - id: 123456
+#    name: lessentiel.lu
