@@ -1,0 +1,12 @@
+{
+  "name": "les-analytics",
+  "private": true,
+  "description": "Repository-wide dev tools; the sync tools in sync/<source>/ have their own package.json",
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "3.10.3"
+  }
+}

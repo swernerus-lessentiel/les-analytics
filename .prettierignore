@@ -1,0 +1,3 @@
+# Prettier also skips what .gitignore lists (data/, output/, node_modules/, .venv/, dist/).
+package-lock.json
+sync/gemius/gemius-openapi-docs.json

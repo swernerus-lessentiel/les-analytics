@@ -31,12 +31,13 @@ Once, from the repository root:
 ```sh
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # pandas, matplotlib, lib/analytics (editable), Jupyter kernel
 .venv/bin/nbstripout --install --attributes .gitattributes          # strip notebook outputs on commit (per clone)
+npm install                                                         # Prettier, to format Markdown, TypeScript, JSON, YAML
 (cd sync/appstore-connect && npm install)                           # only to sync: Node 22
 (cd sync/gemius && npm install)
 (cd sync/google-play && npm install)
 ```
 
-In VS Code, choose `.venv` as the Python interpreter and notebook kernel. Then see [`analysis/README.md`](analysis/README.md) for the analyses and how to add one.
+In VS Code, choose `.venv` as the Python interpreter and notebook kernel. Format the Markdown, TypeScript, JSON and YAML files you change with `npx prettier --write <files>` (settings in [`.prettierrc`](.prettierrc), e.g. compact Markdown tables); `npm run format:check` lists the files that differ. Then see [`analysis/README.md`](analysis/README.md) for the analyses and how to add one.
 
 ## Data sources
 
@@ -47,7 +48,7 @@ Each source has a sync tool in `sync/<source>/` (Node 22 + TypeScript) that fetc
 | App Store Connect API | [`sync/appstore-connect/`](sync/appstore-connect/README.md) (`asc-sync`) | `data/appstore-connect/` | `analytics.sources.asc` | two team API keys, `~/.appstoreconnect/` |
 | Google Play Console | [`sync/google-play/`](sync/google-play/README.md) (`play-sync`) | `data/google-play/` | `analytics.sources.google_play` | a Google Cloud service account, `~/.googleplay/` |
 | Gemius | [`sync/gemius/`](sync/gemius/README.md) (`gemius-sync`) | `data/gemius/` | `analytics.sources.gemius` | an API key, `~/.gemius/api.env` |
-| Dashboard exports | downloaded by hand (below) | `data/exports/` | `analytics.paths.EXPORTS` | |
+| Dashboard exports | downloaded by hand (below) | `data/exports/` | `analytics.paths.EXPORTS` |  |
 
 - **App Store Connect API**: Apple's analytics reports, with what the dashboard exports don't have: downloads by type and app version, opt-in rate, sessions, crashes, ... Daily files since 1 Jan 2024. Apple deletes each file 35 days after creating it, so the sync must run regularly. Used by [`analysis/installations/`](analysis/installations).
 - **Google Play Console**: the reports the Play Console writes to its Cloud Storage bucket: monthly CSV files with one row per day, e.g. installs and updates per app version. Used by [`analysis/installations/`](analysis/installations).
@@ -82,8 +83,7 @@ Downloaded by hand: the App Store Connect dashboard metrics (one CSV per metric)
 - **Sessions**: The number of times the app has been used for at least two seconds. **Opt-in Only**.
 - **Active Devices**: The total number of devices with at least one session during the selected period. **Opt-in Only**.
 - **Total Downloads**: The number of first-time downloads and redownloads on devices with iOS, macOS, tvOS, or visionOS.
-- **First-Time Downloads**: The number of first-time downloads on devices with iOS, macOS, tvOS, or visionOS.
-  Total Downloads: The number of first-time downloads and redownloads on devices with iOS, macOS, tvOS, or visionOS.
+- **First-Time Downloads**: The number of first-time downloads on devices with iOS, macOS, tvOS, or visionOS. Total Downloads: The number of first-time downloads and redownloads on devices with iOS, macOS, tvOS, or visionOS.
 - **Product Page Views**: The number of times the app's product page was viewed on the App Store on devices running iOS 8, macOS 10.14.1, tvOS 9, visionOS 1.0, or later.
 - **Updates**: The number of times the app has been updated to its latest version.
 - **Impressions**: The number of times the app's icon was viewed on the App Store on devices running iOS 8, macOS 10.14.1, tvOS 9, visionOS 1.0, or later.

@@ -1,0 +1,13 @@
+# Prettier config (YAML). Run: npm run format, or npx prettier --write <files>.
+# Defaults otherwise (double quotes, semicolons, trailing commas), as the TypeScript in sync/ is written.
+printWidth: 120
+overrides:
+  - files: "*.md"
+    options:
+      # One line per paragraph, never rewrapped.
+      proseWrap: never
+      # Keep tables compact (| a | b |, not padded into columns): Prettier only skips aligning
+      # a table when proseWrap is never and the aligned table is wider than printWidth.
+      printWidth: 40
+      # The narrow printWidth must not reach the code blocks.
+      embeddedLanguageFormatting: "off"

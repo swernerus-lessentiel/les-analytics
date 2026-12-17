@@ -1,6 +1,6 @@
 # Data Team presentation style
 
-How our decks, posters and charts look, so that every new one matches. The visual reference is the Data Team deck *Traffic October to early December 2026 vs January–September · L'essentiel FR* (PDF in the repository root). The code that applies this guide is [`lib/analytics/style.py`](../lib/analytics/style.py) (`analytics.style`): use it rather than copying values.
+How our decks, posters and charts look, so that every new one matches. The visual reference is the Data Team deck _Traffic October to early December 2026 vs January–September · L'essentiel FR_ (PDF in the repository root). The code that applies this guide is [`lib/analytics/style.py`](../lib/analytics/style.py) (`analytics.style`): use it rather than copying values.
 
 Examples built with it:
 
@@ -90,9 +90,9 @@ The fonts are in [`lib/analytics/fonts/`](../lib/analytics/fonts) (SIL Open Font
 | --- | --- | --- |
 | Counts | `178'732` (apostrophe thousands separator, full value, no "k") | `num()` |
 | Changes | `-18,0 %`, `+7,8 %` (decimal comma, explicit sign, one decimal, no-break space before %) | `pct()` |
-| Shares | `24,6 %` | |
-| Periods | `1 Dec 2021 – 5 Dec 2026` (en dash with spaces), `December 2026` on title slides | |
-| Day 0 | the first day of a rollout. Say so in a note when a chart uses days since an event | |
+| Shares | `24,6 %` |  |
+| Periods | `1 Dec 2021 – 5 Dec 2026` (en dash with spaces), `December 2026` on title slides |  |
+| Day 0 | the first day of a rollout. Say so in a note when a chart uses days since an event |  |
 
 ## Slide layout (16:9)
 
@@ -100,7 +100,7 @@ A slide is 13.333 × 7.5 in (960 × 540 pt). All positions below are measured fr
 
 | Element | Left | Top | Size and style |
 | --- | --- | --- | --- |
-| Margin | 0.8 (58 pt) | | the same on the right |
+| Margin | 0.8 (58 pt) |  | the same on the right |
 | Pill | 0.8 | 0.6 (43 pt) | height 0.36 in (26 pt), corner radius 0.07 in, `BLUE`; text Inter Bold 10.5 pt white CAPITALS, 0.22 in padding each side |
 | Title | 0.8 | 1.1 (79 pt) | Inter Tight Bold 26 pt `NAVY`, one line (two at most) |
 | Legend row | 0.8 | 1.82 (131 pt) | 12 pt: keys and labels in `NAVY`, then a note in bold `MUTED` |
@@ -113,7 +113,7 @@ Pill text is `SECTION · TOPIC`, with a middle dot, e.g. `IPHONE · BY YEAR` or 
 ### Slide types
 
 - **Title slide:**
-  - left: pill `<AREA>`, e.g. `APP ANALYTICS` (top 1.35); title in Inter Tight Bold 44 pt over two lines (top 2.0); subtitle lines in 14 pt (top 4.55): subject and period; the wordmark *L'essentiel* in Inter Tight Bold 20 pt (top 6.25).
+  - left: pill `<AREA>`, e.g. `APP ANALYTICS` (top 1.35); title in Inter Tight Bold 44 pt over two lines (top 2.0); subtitle lines in 14 pt (top 4.55): subject and period; the wordmark _L'essentiel_ in Inter Tight Bold 20 pt (top 6.25).
   - right: three slanted panels (white, `PALE`, `BLUE`). The blue one holds one key figure (Inter Tight Bold 28 pt, white) with a 10 pt white caption.
 - **Key figures and chart:**
   - left column, 3.6 in wide: up to three figures, each a number in Inter Tight Bold 34 pt, a 12 pt caption and a 12 pt bold detail line, stacked 1.38 in apart, coloured `NAVY`, `BLUE`, `PERI` from the most to the least important.
@@ -121,7 +121,7 @@ Pill text is `SECTION · TOPIC`, with a middle dot, e.g. `IPHONE · BY YEAR` or 
 - **Full-width chart:** pill, title, legend row, chart, note, source.
 - **Method or summary:**
   - left: numbered items, numbers in Inter Tight Bold 24 pt `BLUE`, text in 13 pt, 6.3 in wide.
-  - right: a white box (corner radius 0.08 in) titled *Data* or *How to read*, with `–` bullet lines in 11.5 pt.
+  - right: a white box (corner radius 0.08 in) titled _Data_ or _How to read_, with `–` bullet lines in 11.5 pt.
 - **Appendix:** the same layouts, with an `APPENDIX · …` pill. Put the method and the raw daily data here.
 
 ## Poster layout
@@ -167,7 +167,7 @@ Prefer labelling values directly on the chart over making the viewer read them o
 | PPTX | Google Slides, PowerPoint, Keynote | text, pills and boxes as editable shapes; charts and legend rows as transparent PNG at 220 dpi |
 | PNG | posters, for quick viewing | 160 dpi, `BG` background |
 
-To get a deck into Google Slides, upload the PPTX to Drive, or use *File > Import slides* in an existing deck. Every run writes to its own directory under `output/<analysis>/` (`analytics.outputs`), with a `run.json` recording the options.
+To get a deck into Google Slides, upload the PPTX to Drive, or use _File > Import slides_ in an existing deck. Every run writes to its own directory under `output/<analysis>/` (`analytics.outputs`), with a `run.json` recording the options.
 
 ## Building a new deck or poster
 
@@ -202,7 +202,7 @@ For a deck, reuse the helpers in `release_deck.py` (`header`, `footer`, `write_p
 
 - [ ] Pale blue background, a pill and a navy Inter Tight title on every slide or panel
 - [ ] One chart per slide; no legend box inside a chart
-- [ ] Colours only from the palette; periods from slate (oldest) to navy (latest), the same on every chart
+- [ ] Colours only from the palette; periods from slate (oldest) to navy (latest), the same on every chart; accents only for unordered items (`category_styles`)
 - [ ] Numbers as `1'234` and `-1,2 %`; dates with an en dash
 - [ ] A source line on every slide; caveats in the note line
 - [ ] No "Data Team" or other team or author name anywhere on the output

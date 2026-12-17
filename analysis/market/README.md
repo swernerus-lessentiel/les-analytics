@@ -34,7 +34,7 @@ How much of a website's or an app's trend is its own, and how much is the market
 | `--overview-exclude` | `Eldoradio` `Eldoradio App` | Nodes left off the whole-market charts and their total; they stay in every other chart and figure. Give the option with no name to keep them all |
 | `--index-base` | `2025-01` | Month where the indexes are 100; a node with no data that month starts at its first month with data after it |
 | `--recent` | `3` | Months in the recent summary window |
-| `--exclude` | | `NODE:YYYY-MM:YYYY-MM`: leave out a node's months by hand (repeatable) |
+| `--exclude` |  | `NODE:YYYY-MM:YYYY-MM`: leave out a node's months by hand (repeatable) |
 
 What it computes, per metric and basis:
 
