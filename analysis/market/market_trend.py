@@ -59,7 +59,7 @@ from analytics.outputs import make_run_dir, output_dir
 from analytics.sources import gemius
 from analytics.style import (
     BG, BLUE, GRID, LABEL_PT, MUTED, NAVY, RC, SLATE, TICK_PT, TITLE_FONT, Box, Drawn, Pill, Text,
-    calendar_axis, legend_row, num, pct, render_page, spread, style_chart,
+    calendar_axis, category_styles, legend_row, num, pct, render_page, spread, style_chart,
 )
 
 @dataclass(frozen=True)
@@ -313,20 +313,22 @@ LOG_TICKS = [5, 10, 25, 50, 75, 100, 150, 200, 300, 500, 1000, 2000]
 
 
 def overview(t: NodeType, tot: pd.DataFrame, nodes_m: dict[int, pd.DataFrame], names: dict[int, str],
-             total_label: str):
-    """The whole market (navy) and each node (slate), index on a log scale, every line labelled at its end."""
+             total_label: str, styles: dict[int, tuple[str, object]]):
+    """The whole market (navy) and each node in its own colour and line style (styles), index on a log
+    scale, every line named at its end after a key in its style."""
     def draw(ax, w, h):
         style_chart(ax)
         ax.set_yscale("log")
         series = []
         for k, m in nodes_m.items():
             s = m["node_index"].dropna()
-            ax.plot(m.index, m["node_index"], color=SLATE, lw=1.3, zorder=2)
+            color, ls = styles[k]
+            ax.plot(m.index, m["node_index"], color=color, ls=ls, lw=1.8, dash_capstyle="round", zorder=2)
             if len(s):
-                series.append((s.iloc[-1], s.index[-1], display(names[k]), SLATE))
+                series.append((s.iloc[-1], s.index[-1], display(names[k]), color, ls))
         s = tot["index"].dropna()
         ax.plot(s.index, s.values, color=NAVY, lw=3, zorder=3, path_effects=HALO)
-        series.append((s.iloc[-1], s.index[-1], total_label, NAVY))
+        series.append((s.iloc[-1], s.index[-1], total_label, NAVY, "-"))
         calendar_axis(ax)
         vals = [x for col in [tot["index"]] + [m["node_index"] for m in nodes_m.values()] for x in col.dropna()]
         lo, hi = min(vals) / 1.08, max(vals) * 1.08
@@ -335,20 +337,27 @@ def overview(t: NodeType, tot: pd.DataFrame, nodes_m: dict[int, pd.DataFrame], n
         ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: num(v)))  # set_yscale reset it
         ax.yaxis.set_minor_locator(NullLocator())
         ax.yaxis.set_minor_formatter(NullFormatter())
-        # Labels in a column right of the lines, spread apart in log space, with a leader to each line's end.
         last = s.index.max()
-        series.sort()
+        x0, x1 = tot.index[tot["index"].notna()][0] - pd.Timedelta(days=10), last + pd.Timedelta(days=10)
+        ax.set_xlim(x0, x1)
+        # Labels in a column right of the lines, spread apart in log space, each after a key in its line's
+        # colour and style, with a leader in that colour from the line's end.
+        day_in = (x1 - x0).days / w  # days per inch
+        series.sort(key=lambda r: r[0])
         llo, lhi = np.log10(lo), np.log10(hi)
         pos = spread([np.log10(v) for v, *_ in series], 0.052 * (lhi - llo), llo, lhi)
-        knee, tail, label_x = (last + pd.Timedelta(days=d) for d in (45, 75, 82))
-        for (v, x, name, color), p in zip(series, pos):
-            # Leader: a slope from the line's end to the label's height, then level into the label.
-            ax.plot([x, knee, tail], [v, 10 ** p, 10 ** p], color=GRID, lw=0.8, zorder=1, clip_on=False)
+        knee, tail = (last + pd.Timedelta(days=d) for d in (0.35 * day_in, 0.6 * day_in))
+        key0, key1, label_x = (tail + pd.Timedelta(days=d * day_in) for d in (0.08, 0.4, 0.48))
+        for (v, x, name, color, ls), p in zip(series, pos):
+            # Leader: a slope from the line's end to the label's height, then level up to the key.
+            ax.plot([x, knee, tail], [v, 10 ** p, 10 ** p], color=color, lw=0.7, alpha=0.6, zorder=1,
+                    clip_on=False)
             ax.plot(x, v, "o", ms=6, color=color, mec=BG, mew=1.4, zorder=4, clip_on=False)
+            ax.plot([key0, key1], [10 ** p, 10 ** p], color=color, ls=ls, lw=3 if color == NAVY else 2.2,
+                    solid_capstyle="round", dash_capstyle="round", clip_on=False)
             when = "" if x == last else f" ({x:%b %Y})"  # a series that stops before the latest month
             ax.text(label_x, 10 ** p, f"{name}  {num(v)}{when}", va="center", fontsize=LABEL_PT - 1.5,
                     fontweight="bold", color=NAVY, clip_on=False)
-        ax.set_xlim(tot.index[tot["index"].notna()][0] - pd.Timedelta(days=10), last + pd.Timedelta(days=10))
     return draw
 
 
@@ -365,12 +374,14 @@ def section(t: NodeType, metric: str, nodes_m: dict[int, pd.DataFrame], summary:
     total_label = f"All {t.many}" + (f" but {without}" if without else "")
     els += panel_header(f"{metric_label(t, metric)} by month: all {t.many} and each {t.one}, "
                         f"index {index_base:%b %Y} = 100",
-                        [("line", NAVY, f"{total_label} (total)"), ("line", SLATE, f"Each {t.one}")],
+                        [("line", NAVY, f"{total_label} (total)")],
                         "Log scale: the same height is the same % change"
                         + (f" \u00b7 {without}: in the charts below only" if without else ""), top)
     chart_h = 4.6
     shown = {k: m for k, m in nodes_m.items() if k not in left_off}
-    els.append(Drawn(PL, top + 0.85, PCW, chart_h, overview(t, tot, shown, names, total_label),
+    # Styles by name over the nodes shown, which are the same on every poster of a run.
+    styles = category_styles(sorted(shown, key=lambda k: display(names[k]).lower()))
+    els.append(Drawn(PL, top + 0.85, PCW, chart_h, overview(t, tot, shown, names, total_label, styles),
                      pad=(0.6, 0.4, 2.6, 0.1)))
     top += 0.85 + chart_h + 0.5
 

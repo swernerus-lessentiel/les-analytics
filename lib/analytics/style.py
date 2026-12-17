@@ -46,6 +46,14 @@ GRID = "#c9d3e8"
 WHITE = "#ffffff"
 RAMP = [SLATE, PERI, BLUE, "#1739a6", NAVY]  # ordered periods, oldest to newest
 
+# Brand accents (docs/style-guide.md, "Corporate brand colours"), only for telling apart items
+# that have no order, such as websites on one chart. CATEGORY is ordered so that neighbours differ most.
+COOL_BLUE = "#00d0ff"
+PURPLE = "#7133ff"
+PINK = "#db009d"
+CATEGORY = [BLUE, PINK, COOL_BLUE, PURPLE, PERI, SLATE]  # no NAVY: it marks the total
+DOTTED = (0, (0.1, 2.2))  # with round caps and lw >= 1.8: a row of dots
+
 # ------------------------------------------------------------------------ sizes
 
 PILL_H, PILL_PT = 0.36, 10.5  # inches, points
@@ -72,6 +80,16 @@ def ramp_colors(keys: list) -> dict:
         return {keys[0]: NAVY}
     last = len(RAMP) - 1
     return {key: RAMP[round(i * last / (len(keys) - 1))] for i, key in enumerate(keys)}
+
+
+def category_styles(keys: list) -> dict:
+    """Unordered keys (e.g. website names) to (colour, linestyle): CATEGORY solid, then CATEGORY dotted
+    (12 distinct styles; past 12 they repeat).
+
+    Pass every key the output can show, in a fixed order, so that an item keeps its style on every chart.
+    """
+    n = len(CATEGORY)
+    return {key: (CATEGORY[i % n], "-" if (i // n) % 2 == 0 else DOTTED) for i, key in enumerate(keys)}
 
 
 _t2p = TextToPath()

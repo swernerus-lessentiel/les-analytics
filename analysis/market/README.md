@@ -59,5 +59,5 @@ Each run writes to `output/market/<YYYYmmdd-HHMMSS>_market_trend/`:
 - `summary.csv`: one row per metric, basis, node and window: `months_used`, `node_change`, `market_change`, `own_part`
 - `market_total.csv`: the whole-market totals as charted (without `--overview-exclude`), one row per type, metric, basis and month: `value` (every node with data that month), `nodes`, `step` (the month's change over the nodes with data in both months), `index`
 - `left_out.csv`: the node-months left out, and why
-- `market_trend_<metric>_<basis>.png` and `.pdf`: a poster per metric and basis. For websites, then apps: the whole market and every node on one chart (index, log scale), the summary windows (market change, node change and own part per node), then one small chart per node with its index and its market's
+- `market_trend_<metric>_<basis>.png` and `.pdf`: a poster per metric and basis. For websites, then apps: the whole market and every node on one chart (index, log scale; each node in its own colour and line style, named at its end), the summary windows (market change, node change and own part per node), then one small chart per node with its index and its market's
 - `run.json`: the options, the data range and the windows
