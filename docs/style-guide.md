@@ -33,6 +33,48 @@ Use one hue family only: slate to blue to navy, with no orange, green or red. Or
 
 Two series that must stay apart but are both "current" are told apart by line style (solid or dashed), not by a new hue. Dashed means an estimate.
 
+The one exception: a chart where many unordered items (websites, apps) must each be told apart, such as every website against the market. There, use `category_styles(keys)`. It gives each item a colour from `CATEGORY` (`BLUE`, `PINK`, `COOL_BLUE`, `PURPLE`, `PERI`, `SLATE`, using the brand accents below), solid for the first six items and dotted (`DOTTED`) for the next six. `NAVY` stays for the total, drawn thicker. Pass the keys in a fixed order (e.g. by name) so that an item keeps its style on every chart of one output. Name each line at its end, after a short key in its colour and line style, with text in `NAVY`; the legend row then only lists the total. Past 12 items, the styles repeat: split the chart instead.
+
+### Corporate brand colours
+
+The L'essentiel brand palette, from the brand sheets [01 Main Colors.png](01%20Main%20Colors.png) and [02 Accents and Supporting Colors.png](02%20Accents%20and%20Supporting%20Colors.png). The palette above is built on the main brand colours. `PERI`, `SLATE`, `PALE`, `MUTED` and `GRID` are lighter or greyer tints of them for charts and text, not brand colours themselves.
+
+**Main colours**
+
+| Brand name | Hex | RGB | CMYK | RAL | Pantone | In `analytics.style` |
+| --- | --- | --- | --- | --- | --- | --- |
+| Blue | `#2659FF` | 38, 89, 255 | 90, 47, 0, 0 | 5005 | 285C | `BLUE` |
+| Mid Blue | `#0D2880` | 13, 40, 128 | 99, 87, 0, 25 | 5013 | 7687 | not used |
+| Dark Blue | `#07184D` | 7, 24, 77 | 100, 78, 0, 66 | 5022 | 2768 | `NAVY` |
+| Cool Grey | `#EDF4FF` | 237, 244, 255 | 11, 3, 0, 0 | 9003 | 642C | `BG` |
+
+**Breaking news**
+
+| Brand name | Hex | RGB | Pantone |
+| --- | --- | --- | --- |
+| Red | `#CA0016` | 202, 0, 22 | 3546C |
+
+**Accents**
+
+| Brand name | Hex | RGB | Pantone |
+| --- | --- | --- | --- |
+| Cool Blue | `#00D0FF` | 0, 208, 255 | 311C |
+| Purple | `#7133FF` | 113, 55, 255 | 2726C |
+| Pink | `#DB009D` | 219, 0, 157 | 246C |
+
+**Supporting colours** (the brand has not released these yet, so don't use them)
+
+| Brand name | Hex | RGB | Pantone |
+| --- | --- | --- | --- |
+| Coral | `#F4A4A1` | 244, 164, 161 | 3519C |
+| Gold | `#8D7135` | 141, 113, 53 | 7558C |
+| Green | `#008566` | 0, 133, 102 | 569C |
+| Yellow | `#FFD23E` | 255, 210, 62 | 122C |
+| Mauve | `#B685EA` | 182, 133, 234 | 2655C |
+| Orange | `#FFA136` | 255, 161, 54 | 1375C |
+
+The Red is for breaking news, and the supporting colours are not part of our chart palette. The accents (Cool Blue, Purple, Pink) are used only to tell unordered items apart (`CATEGORY`, see above). Everything else uses the blue family.
+
 ## Fonts
 
 | Use | Font |
